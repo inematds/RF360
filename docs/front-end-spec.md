@@ -9,7 +9,7 @@
 
 ## 1. Overview
 
-Este documento define a especificação de interface do usuário para o RF360 - Marketplace de Técnicos de Celular. Inclui wireframes, componentes, fluxos de navegação e guidelines de design.
+Este documento define a especificação de interface do usuário para o RF360 - Marketplace de Técnicos de Eletrônica. Inclui wireframes, componentes, fluxos de navegação e guidelines de design.
 
 ### 1.1 Design System
 

@@ -1,6 +1,6 @@
-# RF360 - Marketplace de Técnicos de Celular
+# RF360 - Marketplace de Técnicos de Eletrônica
 
-Plataforma que conecta clientes a técnicos especializados em reparo de celulares. Inclui orçamento automático via WhatsApp, dashboard para técnicos, sistema de avaliações e gamificação.
+Plataforma que conecta clientes a técnicos especializados em reparo de eletrônicos (celulares, notebooks, TVs, videogames, tablets, computadores e mais). Inclui orçamento automático via WhatsApp, dashboard para técnicos, sistema de avaliações e gamificação.
 
 ## Stack Tecnológico
 

@@ -6,19 +6,20 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   title: {
-    default: "RF360 - Marketplace de Técnicos de Celular",
+    default: "RF360 - Marketplace de Técnicos de Eletrônica",
     template: "%s | RF360",
   },
   description:
-    "Encontre técnicos especializados em reparo de celulares na sua região. Orçamento rápido via WhatsApp, avaliações verificadas e acompanhamento em tempo real.",
+    "Encontre técnicos especializados em reparo de eletrônicos na sua região. Celulares, notebooks, TVs, videogames, tablets e mais. Orçamento rápido via WhatsApp, avaliações verificadas e acompanhamento em tempo real.",
   keywords: [
-    "reparo celular",
+    "reparo eletrônicos",
     "assistência técnica",
-    "conserto smartphone",
-    "técnico celular",
+    "conserto celular",
+    "reparo notebook",
+    "conserto TV",
+    "reparo videogame",
+    "técnico eletrônica",
     "troca de tela",
-    "reparo iPhone",
-    "reparo Samsung",
   ],
   authors: [{ name: "RF360" }],
   openGraph: {
@@ -26,9 +27,9 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: "https://rf360.com.br",
     siteName: "RF360",
-    title: "RF360 - Marketplace de Técnicos de Celular",
+    title: "RF360 - Marketplace de Técnicos de Eletrônica",
     description:
-      "Encontre técnicos especializados em reparo de celulares na sua região.",
+      "Encontre técnicos especializados em reparo de eletrônicos na sua região.",
   },
 };
 

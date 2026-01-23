@@ -9,7 +9,7 @@
 
 ## 1. Introduction
 
-Este documento define a arquitetura fullstack completa para o RF360 - Marketplace de Técnicos de Celular. Ele serve como fonte única de verdade para o desenvolvimento, garantindo consistência em toda a stack tecnológica.
+Este documento define a arquitetura fullstack completa para o RF360 - Marketplace de Técnicos de Eletrônica. Ele serve como fonte única de verdade para o desenvolvimento, garantindo consistência em toda a stack tecnológica.
 
 A arquitetura foi projetada para suportar:
 - Atendimento automatizado via WhatsApp
@@ -582,7 +582,7 @@ openapi: 3.0.0
 info:
   title: RF360 API
   version: 1.0.0
-  description: API do Marketplace de Técnicos de Celular
+  description: API do Marketplace de Técnicos de Eletrônica
 
 servers:
   - url: https://rf360.vercel.app/api

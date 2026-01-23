@@ -36,13 +36,13 @@ export default function Home() {
             Em Construção
           </span>
           <h1 className="mb-6 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl md:text-6xl">
-            Encontre o melhor técnico para seu{" "}
-            <span className="text-primary-600">celular</span>
+            Encontre o melhor técnico para seus{" "}
+            <span className="text-primary-600">eletrônicos</span>
           </h1>
           <p className="mb-8 text-lg text-gray-600">
             Conectamos você aos melhores técnicos especializados da sua região.
-            Orçamento rápido via WhatsApp, avaliações verificadas e
-            acompanhamento em tempo real.
+            Celulares, notebooks, TVs, videogames e mais. Orçamento rápido via WhatsApp,
+            avaliações verificadas e acompanhamento em tempo real.
           </p>
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
             <button className="flex items-center gap-2 rounded-lg bg-primary-600 px-6 py-3 font-medium text-white hover:bg-primary-700">

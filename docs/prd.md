@@ -1,4 +1,4 @@
-# RF360 - Marketplace de Técnicos de Celular
+# RF360 - Marketplace de Técnicos de Eletrônica
 ## Product Requirements Document (PRD)
 
 **Versão:** 1.0
@@ -870,11 +870,11 @@ Implementar dashboard admin, relatórios e sistema de planos/assinaturas.
 
 ### 8.1 UX Expert Prompt
 
-> Olá UX Expert! Preciso que você crie a especificação de UI detalhada para o RF360 - Marketplace de Técnicos de Celular. O PRD está disponível em `docs/prd.md`. Foque inicialmente nas telas críticas: perfil do técnico, dashboard do técnico, fluxo de busca de técnicos e interface de chat. Use o design system com Shadcn/ui e TailwindCSS.
+> Olá UX Expert! Preciso que você crie a especificação de UI detalhada para o RF360 - Marketplace de Técnicos de Eletrônica. O PRD está disponível em `docs/prd.md`. Foque inicialmente nas telas críticas: perfil do técnico, dashboard do técnico, fluxo de busca de técnicos e interface de chat. Use o design system com Shadcn/ui e TailwindCSS.
 
 ### 8.2 Architect Prompt
 
-> Olá Architect! Preciso que você crie a arquitetura técnica detalhada para o RF360 - Marketplace de Técnicos de Celular. O PRD está disponível em `docs/prd.md`. A stack definida é: Next.js 14+, Supabase (PostgreSQL + Auth + Realtime), Prisma, TailwindCSS, Shadcn/ui, n8n Cloud para WhatsApp. Priorize escalabilidade e mantenha simplicidade para MVP.
+> Olá Architect! Preciso que você crie a arquitetura técnica detalhada para o RF360 - Marketplace de Técnicos de Eletrônica. O PRD está disponível em `docs/prd.md`. A stack definida é: Next.js 14+, Supabase (PostgreSQL + Auth + Realtime), Prisma, TailwindCSS, Shadcn/ui, n8n Cloud para WhatsApp. Priorize escalabilidade e mantenha simplicidade para MVP.
 
 ---
 
