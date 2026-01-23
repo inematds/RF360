@@ -5,66 +5,93 @@ const prisma = new PrismaClient();
 async function main() {
   console.log("Seeding database...");
 
-  // Criar Especialidades
+  // Criar Especialidades - Categorias de Eletrônicos
   const especialidades = await Promise.all([
+    // Celulares e Tablets
     prisma.especialidade.upsert({
-      where: { nome: "Troca de Tela" },
+      where: { nome: "Celulares e Tablets" },
       update: {},
       create: {
-        nome: "Troca de Tela",
-        descricao: "Substituição de display e touchscreen",
+        nome: "Celulares e Tablets",
+        descricao: "Reparo de smartphones, iPhones, tablets e iPads",
         icone: "smartphone",
         ordem: 1,
       },
     }),
+    // Notebooks e Computadores
     prisma.especialidade.upsert({
-      where: { nome: "Troca de Bateria" },
+      where: { nome: "Notebooks" },
       update: {},
       create: {
-        nome: "Troca de Bateria",
-        descricao: "Substituição de bateria original ou compatível",
-        icone: "battery-charging",
+        nome: "Notebooks",
+        descricao: "Reparo de notebooks, ultrabooks e MacBooks",
+        icone: "laptop",
         ordem: 2,
       },
     }),
     prisma.especialidade.upsert({
-      where: { nome: "Reparo de Placa" },
+      where: { nome: "Computadores" },
       update: {},
       create: {
-        nome: "Reparo de Placa",
-        descricao: "Microsoldagem e reparo de componentes da placa",
-        icone: "cpu",
+        nome: "Computadores",
+        descricao: "Montagem, manutenção e reparo de desktops e PCs",
+        icone: "monitor",
         ordem: 3,
       },
     }),
+    // TVs e Monitores
     prisma.especialidade.upsert({
-      where: { nome: "Software" },
+      where: { nome: "TVs e Monitores" },
       update: {},
       create: {
-        nome: "Software",
-        descricao: "Atualização, formatação e recuperação de dados",
-        icone: "code",
+        nome: "TVs e Monitores",
+        descricao: "Reparo de Smart TVs, LED, LCD, OLED e monitores",
+        icone: "tv",
         ordem: 4,
       },
     }),
+    // Videogames
     prisma.especialidade.upsert({
-      where: { nome: "Troca de Conector" },
+      where: { nome: "Videogames" },
       update: {},
       create: {
-        nome: "Troca de Conector",
-        descricao: "Substituição de conector de carga ou fone",
-        icone: "plug",
+        nome: "Videogames",
+        descricao: "Reparo de PlayStation, Xbox, Nintendo Switch e consoles",
+        icone: "gamepad-2",
         ordem: 5,
       },
     }),
+    // Áudio
     prisma.especialidade.upsert({
-      where: { nome: "Câmera" },
+      where: { nome: "Áudio e Som" },
       update: {},
       create: {
-        nome: "Câmera",
-        descricao: "Reparo e substituição de câmeras frontal e traseira",
-        icone: "camera",
+        nome: "Áudio e Som",
+        descricao: "Reparo de fones, caixas de som, soundbars e equipamentos de áudio",
+        icone: "headphones",
         ordem: 6,
+      },
+    }),
+    // Eletrodomésticos
+    prisma.especialidade.upsert({
+      where: { nome: "Eletrodomésticos" },
+      update: {},
+      create: {
+        nome: "Eletrodomésticos",
+        descricao: "Reparo de micro-ondas, aspiradores, cafeteiras e pequenos eletros",
+        icone: "plug",
+        ordem: 7,
+      },
+    }),
+    // Impressoras
+    prisma.especialidade.upsert({
+      where: { nome: "Impressoras" },
+      update: {},
+      create: {
+        nome: "Impressoras",
+        descricao: "Reparo de impressoras, multifuncionais e scanners",
+        icone: "printer",
+        ordem: 8,
       },
     }),
   ]);
@@ -73,88 +100,135 @@ async function main() {
 
   // Criar Serviços no Catálogo
   const catalogoServicos = await Promise.all([
+    // Celulares e Tablets
     prisma.catalogoServico.upsert({
-      where: { id: "troca-tela-iphone-14" },
+      where: { id: "troca-tela-celular" },
       update: {},
       create: {
-        id: "troca-tela-iphone-14",
+        id: "troca-tela-celular",
         especialidadeId: especialidades[0].id,
-        nome: "Troca de Tela iPhone 14",
-        descricao: "Substituição completa do display OLED",
-        precoMinimo: 350,
-        precoMaximo: 550,
-        tempoEstimado: 60,
-        marcas: ["Apple"],
-      },
-    }),
-    prisma.catalogoServico.upsert({
-      where: { id: "troca-tela-samsung-s23" },
-      update: {},
-      create: {
-        id: "troca-tela-samsung-s23",
-        especialidadeId: especialidades[0].id,
-        nome: "Troca de Tela Samsung S23",
-        descricao: "Substituição completa do display AMOLED",
-        precoMinimo: 400,
+        nome: "Troca de Tela de Celular",
+        descricao: "Substituição completa do display",
+        precoMinimo: 150,
         precoMaximo: 600,
         tempoEstimado: 60,
-        marcas: ["Samsung"],
+        marcas: ["Apple", "Samsung", "Xiaomi", "Motorola", "Outros"],
       },
     }),
     prisma.catalogoServico.upsert({
-      where: { id: "troca-bateria-geral" },
+      where: { id: "troca-bateria-celular" },
       update: {},
       create: {
-        id: "troca-bateria-geral",
-        especialidadeId: especialidades[1].id,
-        nome: "Troca de Bateria",
+        id: "troca-bateria-celular",
+        especialidadeId: especialidades[0].id,
+        nome: "Troca de Bateria de Celular",
         descricao: "Substituição de bateria com garantia",
         precoMinimo: 80,
-        precoMaximo: 200,
+        precoMaximo: 250,
         tempoEstimado: 30,
-        marcas: ["Apple", "Samsung", "Xiaomi", "Motorola"],
+        marcas: ["Apple", "Samsung", "Xiaomi", "Motorola", "Outros"],
+      },
+    }),
+    // Notebooks
+    prisma.catalogoServico.upsert({
+      where: { id: "troca-tela-notebook" },
+      update: {},
+      create: {
+        id: "troca-tela-notebook",
+        especialidadeId: especialidades[1].id,
+        nome: "Troca de Tela de Notebook",
+        descricao: "Substituição de display LCD/LED",
+        precoMinimo: 300,
+        precoMaximo: 800,
+        tempoEstimado: 90,
+        marcas: ["Dell", "HP", "Lenovo", "Apple", "Acer", "Outros"],
       },
     }),
     prisma.catalogoServico.upsert({
-      where: { id: "reparo-placa" },
+      where: { id: "troca-teclado-notebook" },
       update: {},
       create: {
-        id: "reparo-placa",
+        id: "troca-teclado-notebook",
+        especialidadeId: especialidades[1].id,
+        nome: "Troca de Teclado de Notebook",
+        descricao: "Substituição de teclado completo",
+        precoMinimo: 150,
+        precoMaximo: 400,
+        tempoEstimado: 60,
+        marcas: ["Dell", "HP", "Lenovo", "Apple", "Acer", "Outros"],
+      },
+    }),
+    // Computadores
+    prisma.catalogoServico.upsert({
+      where: { id: "formatacao-pc" },
+      update: {},
+      create: {
+        id: "formatacao-pc",
         especialidadeId: especialidades[2].id,
-        nome: "Reparo de Placa Lógica",
-        descricao: "Diagnóstico e microsoldagem de componentes",
+        nome: "Formatação e Instalação de Sistema",
+        descricao: "Formatação, instalação de Windows/Linux e drivers",
+        precoMinimo: 80,
+        precoMaximo: 200,
+        tempoEstimado: 120,
+        marcas: ["Todos"],
+      },
+    }),
+    prisma.catalogoServico.upsert({
+      where: { id: "limpeza-pc" },
+      update: {},
+      create: {
+        id: "limpeza-pc",
+        especialidadeId: especialidades[2].id,
+        nome: "Limpeza e Manutenção de PC",
+        descricao: "Limpeza interna, troca de pasta térmica",
+        precoMinimo: 60,
+        precoMaximo: 150,
+        tempoEstimado: 60,
+        marcas: ["Todos"],
+      },
+    }),
+    // TVs
+    prisma.catalogoServico.upsert({
+      where: { id: "reparo-tv-led" },
+      update: {},
+      create: {
+        id: "reparo-tv-led",
+        especialidadeId: especialidades[3].id,
+        nome: "Reparo de TV LED/LCD",
+        descricao: "Diagnóstico e reparo de placas e componentes",
         precoMinimo: 150,
         precoMaximo: 500,
         tempoEstimado: 120,
-        marcas: ["Apple", "Samsung", "Xiaomi", "Motorola"],
+        marcas: ["Samsung", "LG", "Sony", "TCL", "Outros"],
       },
     }),
+    // Videogames
     prisma.catalogoServico.upsert({
-      where: { id: "formatacao" },
+      where: { id: "reparo-ps5" },
       update: {},
       create: {
-        id: "formatacao",
-        especialidadeId: especialidades[3].id,
-        nome: "Formatação e Atualização",
-        descricao: "Reset de fábrica e atualização de sistema",
-        precoMinimo: 50,
-        precoMaximo: 100,
-        tempoEstimado: 60,
-        marcas: ["Apple", "Samsung", "Xiaomi", "Motorola"],
-      },
-    }),
-    prisma.catalogoServico.upsert({
-      where: { id: "troca-conector-carga" },
-      update: {},
-      create: {
-        id: "troca-conector-carga",
+        id: "reparo-ps5",
         especialidadeId: especialidades[4].id,
-        nome: "Troca de Conector de Carga",
-        descricao: "Substituição do módulo de carregamento",
-        precoMinimo: 80,
-        precoMaximo: 180,
-        tempoEstimado: 45,
-        marcas: ["Apple", "Samsung", "Xiaomi", "Motorola"],
+        nome: "Reparo de PlayStation",
+        descricao: "Reparo de PS4, PS5, troca de HD/SSD, limpeza",
+        precoMinimo: 100,
+        precoMaximo: 400,
+        tempoEstimado: 90,
+        marcas: ["Sony"],
+      },
+    }),
+    prisma.catalogoServico.upsert({
+      where: { id: "reparo-xbox" },
+      update: {},
+      create: {
+        id: "reparo-xbox",
+        especialidadeId: especialidades[4].id,
+        nome: "Reparo de Xbox",
+        descricao: "Reparo de Xbox One, Series X/S, limpeza",
+        precoMinimo: 100,
+        precoMaximo: 400,
+        tempoEstimado: 90,
+        marcas: ["Microsoft"],
       },
     }),
   ]);
@@ -230,25 +304,58 @@ async function main() {
       },
     }),
     prisma.badge.upsert({
-      where: { tipo: BadgeTipo.ESPECIALISTA_APPLE },
+      where: { tipo: BadgeTipo.ESPECIALISTA_CELULAR },
       update: {},
       create: {
-        tipo: BadgeTipo.ESPECIALISTA_APPLE,
-        nome: "Especialista Apple",
-        descricao: "20+ reparos em dispositivos Apple",
-        icone: "🍎",
-        criterio: "Realizar 20 reparos em iPhones/iPads",
+        tipo: BadgeTipo.ESPECIALISTA_CELULAR,
+        nome: "Especialista em Celulares",
+        descricao: "20+ reparos em celulares e tablets",
+        icone: "📱",
+        criterio: "Realizar 20 reparos em celulares/tablets",
       },
     }),
     prisma.badge.upsert({
-      where: { tipo: BadgeTipo.ESPECIALISTA_SAMSUNG },
+      where: { tipo: BadgeTipo.ESPECIALISTA_NOTEBOOK },
       update: {},
       create: {
-        tipo: BadgeTipo.ESPECIALISTA_SAMSUNG,
-        nome: "Especialista Samsung",
-        descricao: "20+ reparos em dispositivos Samsung",
-        icone: "📱",
-        criterio: "Realizar 20 reparos em Samsung Galaxy",
+        tipo: BadgeTipo.ESPECIALISTA_NOTEBOOK,
+        nome: "Especialista em Notebooks",
+        descricao: "20+ reparos em notebooks",
+        icone: "💻",
+        criterio: "Realizar 20 reparos em notebooks",
+      },
+    }),
+    prisma.badge.upsert({
+      where: { tipo: BadgeTipo.ESPECIALISTA_TV },
+      update: {},
+      create: {
+        tipo: BadgeTipo.ESPECIALISTA_TV,
+        nome: "Especialista em TVs",
+        descricao: "20+ reparos em TVs e monitores",
+        icone: "📺",
+        criterio: "Realizar 20 reparos em TVs/monitores",
+      },
+    }),
+    prisma.badge.upsert({
+      where: { tipo: BadgeTipo.ESPECIALISTA_VIDEOGAME },
+      update: {},
+      create: {
+        tipo: BadgeTipo.ESPECIALISTA_VIDEOGAME,
+        nome: "Especialista em Games",
+        descricao: "20+ reparos em videogames",
+        icone: "🎮",
+        criterio: "Realizar 20 reparos em consoles",
+      },
+    }),
+    prisma.badge.upsert({
+      where: { tipo: BadgeTipo.ESPECIALISTA_COMPUTADOR },
+      update: {},
+      create: {
+        tipo: BadgeTipo.ESPECIALISTA_COMPUTADOR,
+        nome: "Especialista em PCs",
+        descricao: "20+ reparos em computadores",
+        icone: "🖥️",
+        criterio: "Realizar 20 reparos/manutenções em PCs",
       },
     }),
   ]);
